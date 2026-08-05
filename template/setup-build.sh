@@ -4,13 +4,23 @@ set +x
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
+# Pin the Hermes Agent checkout to a release tag so local Docker, Tenki builds,
+# and tutorial evidence all describe the same agent revision. The installer
+# endpoint remains the official Hermes bootstrap URL.
+HERMES_AGENT_REF="${HERMES_AGENT_REF:-v2026.8.3}"
+HERMES_INSTALL_URL="${HERMES_INSTALL_URL:-https://hermes-agent.nousresearch.com/install.sh}"
+
 # Hermes `--skip-browser` skips Playwright/Chromium, but the installer still
 # runs noncritical browser/TUI npm dependency installs. Keep those bounded for
 # template builds; the CLI harness remains usable if they time out.
 export NODE_DEPS_TIMEOUT="${NODE_DEPS_TIMEOUT:-30}"
 
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh \
-  | bash -s -- ${HERMES_INSTALL_FLAGS:---skip-setup --non-interactive --skip-browser}
+if [ -n "${HERMES_INSTALL_FLAGS:-}" ]; then
+  curl -fsSL "$HERMES_INSTALL_URL" | bash -s -- $HERMES_INSTALL_FLAGS
+else
+  curl -fsSL "$HERMES_INSTALL_URL" \
+    | bash -s -- --skip-setup --non-interactive --skip-browser --branch "$HERMES_AGENT_REF"
+fi
 
 export PATH="$HOME/.local/bin:$PATH"
 install -d -m 755 "$HOME/.local/bin" "$HOME/workspace" "$HOME/agent-on-demand"
@@ -35,3 +45,4 @@ EOF
 
 printf '%s\n' "OK: Hermes Agent harness installed"
 hermes --version
+git -C "$HOME/.hermes/hermes-agent" rev-parse HEAD

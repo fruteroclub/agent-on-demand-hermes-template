@@ -5,10 +5,14 @@
   "description": "Tenki template for a Hermes Agent harness using Nebius Token Factory as the backing provider.",
   "scripts": {
     "validate": "node scripts/validate-template.mjs",
+    "check:shell": "bash -n template/*.sh scripts/*.sh",
     "check:json": "node -e \"JSON.parse(require('fs').readFileSync('.tenki/template.json','utf8')); console.log('OK template json')\"",
     "local-tenki": "node scripts/local-tenki.mjs",
     "local-tenki:build": "node scripts/local-tenki.mjs build agent-on-demand-hermes",
-    "local-tenki:list": "node scripts/local-tenki.mjs list"
+    "local-tenki:list": "node scripts/local-tenki.mjs list",
+    "docker:build": "scripts/docker-build-local.sh",
+    "docker:check": "scripts/docker-run-check.sh",
+    "docker:doctor": "scripts/docker-run-check.sh --doctor"
   },
   "engines": {
     "node": ">=20"

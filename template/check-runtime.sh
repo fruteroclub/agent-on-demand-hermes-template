@@ -41,7 +41,11 @@ fi
 
 if [ "$fail" -eq 0 ]; then
   printf '%s\n' "OK: Hermes Agent runtime config looks ready"
-  hermes doctor || true
+  if [ "${AOD_RUN_HERMES_DOCTOR:-0}" = "1" ]; then
+    hermes doctor || true
+  else
+    printf '%s\n' "SKIP: hermes doctor not run in fast validation path"
+  fi
 else
   exit "$fail"
 fi

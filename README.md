@@ -31,13 +31,15 @@ optional backing model exposed through the Nebius provider alias
 Local Docker validation before Tenki:
 
 ```bash
-scripts/docker-build-local.sh
-scripts/docker-run-check.sh
+npm run validate
+npm run check:shell
+npm run docker:build
+npm run docker:check
 ```
 
 Docker is only a local parity harness. Current Tenki Sandbox template docs use
 Git-backed `.tenki/template.json` builds, not local Docker image imports. See
-`docs/local-docker.md`.
+`docs/local-docker.md` and `docs/docker-validation-guide.md`.
 
 For closer Tenki-style local operations:
 
@@ -52,6 +54,15 @@ The local build installs the core Hermes Agent harness, skips bundled Chromium,
 and time-boxes noncritical browser/TUI npm dependencies so the image build stays
 deterministic. Browser tools, ffmpeg, and deployment CLIs should be added as
 explicit modules once the core chat/session path is green.
+
+The core build pins the Hermes Agent checkout to:
+
+```text
+v2026.8.3
+```
+
+Latest local Docker validation resolved that tag to Hermes Agent `v0.20.0` at
+commit `3c27eb6234bf91b8ceee9e9071591b31e9b148cb`.
 
 Update `.tenki/template.json` once this folder lives in its final GitHub repo:
 

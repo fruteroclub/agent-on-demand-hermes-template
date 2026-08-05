@@ -56,6 +56,31 @@ installer's remaining browser/TUI npm dependency step. Browser tooling, ffmpeg,
 and provider/deployment CLIs are intentionally later modules so the first image
 validates Hermes chat/session basics before expanding the surface area.
 
+The core build pins the Hermes Agent checkout to the release tag:
+
+```text
+v2026.8.3
+```
+
+The latest local Docker build resolved that tag to:
+
+```text
+3c27eb6234bf91b8ceee9e9071591b31e9b148cb
+Hermes Agent v0.20.0 (2026.8.3)
+```
+
+Override only when intentionally testing a new Hermes revision:
+
+```bash
+HERMES_AGENT_REF=<tag-or-branch> scripts/docker-build-local.sh
+```
+
+The installer endpoint remains the official Hermes bootstrap URL:
+
+```text
+https://hermes-agent.nousresearch.com/install.sh
+```
+
 ## Runtime Config Check
 
 Config-only check with a dummy key:
@@ -81,6 +106,14 @@ hermes --version
 Do not use the dummy-key mode for live Hermes chat. It only validates that the
 config files are shaped correctly. `hermes doctor` may still warn about missing
 standard provider keys when only the custom Nebius provider is configured.
+
+The fast check skips `hermes doctor` by default because doctor performs broader
+environment and provider diagnostics that are noisy for the core Docker loop.
+Run it explicitly when you want the wider Hermes health report:
+
+```bash
+scripts/docker-run-check.sh --doctor
+```
 
 ## Export Contract
 

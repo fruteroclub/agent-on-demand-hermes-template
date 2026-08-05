@@ -13,6 +13,7 @@ model aliases.
 - Build scripts: `template/*.sh`
 - Local Tenki/Docker shim: `scripts/local-tenki.mjs`
 - Local validation docs: `docs/local-docker.md`
+- Docker validation guide: `docs/docker-validation-guide.md`
 - Session learner docs: `docs/session-quickstart.md`
 
 The local Docker path is a parity harness, not a Tenki export path. Current
@@ -26,9 +27,9 @@ Run from this directory:
 
 ```bash
 npm run validate
-bash -n template/*.sh scripts/*.sh
-npm run local-tenki:build
-scripts/docker-run-check.sh
+npm run check:shell
+npm run docker:build
+npm run docker:check
 ```
 
 For Tenki-shaped local operations:
@@ -54,6 +55,9 @@ Local Docker validation already surfaced these Hermes installer behaviors:
   dependency steps.
 - `template/setup-build.sh` sets `NODE_DEPS_TIMEOUT=30` so those optional npm
   phases are bounded for the core harness build.
+- `template/setup-build.sh` pins Hermes Agent to release tag `v2026.8.3`.
+  Change this only with a fresh
+  local Docker build/check and documentation update.
 - The installer may warn that `ffmpeg` is missing. Treat voice/browser support
   as a follow-on module unless the current task explicitly needs it.
 - The upstream Hermes checkout may hit a `uv.lock` mismatch and fall back to a
