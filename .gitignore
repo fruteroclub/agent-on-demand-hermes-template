@@ -1,0 +1,9 @@
+node_modules/
+.local-tenki/
+.env
+.env.*
+!.env.example
+*.log
+dist/
+build/
+.DS_Store

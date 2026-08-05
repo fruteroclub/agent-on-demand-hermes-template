@@ -1,0 +1,16 @@
+{
+  "name": "agent-on-demand-hermes-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tenki template for a Hermes Agent harness using Nebius Token Factory as the backing provider.",
+  "scripts": {
+    "validate": "node scripts/validate-template.mjs",
+    "check:json": "node -e \"JSON.parse(require('fs').readFileSync('.tenki/template.json','utf8')); console.log('OK template json')\"",
+    "local-tenki": "node scripts/local-tenki.mjs",
+    "local-tenki:build": "node scripts/local-tenki.mjs build agent-on-demand-hermes",
+    "local-tenki:list": "node scripts/local-tenki.mjs list"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

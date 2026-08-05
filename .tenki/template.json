@@ -1,0 +1,38 @@
+{
+  "specVersion": "tenki.template.v1",
+  "base": {
+    "image": "sandbox"
+  },
+  "workdir": "/home/tenki/agent-on-demand-hermes",
+  "context": {
+    "source": {
+      "git": {
+        "repo": "https://github.com/fruteroclub/agent-on-demand-hermes-template",
+        "ref": "main"
+      }
+    },
+    "checkout": {
+      "dest": "/home/tenki/agent-on-demand-hermes",
+      "mode": "contents"
+    }
+  },
+  "steps": [
+    {
+      "run": {
+        "command": "bash template/setup-build.sh",
+        "timeoutSeconds": 1800
+      }
+    },
+    {
+      "run": {
+        "command": "bash template/validate-build.sh",
+        "timeoutSeconds": 300
+      }
+    }
+  ],
+  "resources": {
+    "cpuCores": 2,
+    "memoryMb": 4096,
+    "diskSizeGb": 10
+  }
+}
